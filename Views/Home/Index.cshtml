@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="register-page">
+
+    <div class="container">
+
+        <div class="page-header">
+            <h1>Hac & Umre Kayıt Formu</h1>
+            <p>Yolcu ve rezervasyon bilgilerini eksiksiz doldurunuz.</p>
+        </div>
+
+        <form asp-controller="Kayit" asp-action="Create" method="post">
+
+            <!-- Tur Bilgileri -->
+            @await Html.PartialAsync("Partials/_TurBilgi")
+
+            
+            <!-- Referans -->
+
+            <div class="form-card">
+
+                @await Html.PartialAsync("Partials/_Referans")
+
+                
+            </div>
+
+            <!-- Yolcular -->
+
+
+            <div class="form-card">
+
+                @await Html.PartialAsync("Partials/_YolcuBilgi")
+
+            </div>
+
+            <!-- Oda ve Fiyat -->
+
+            <div class="form-card">
+
+                @await Html.PartialAsync("Partials/_Konaklama")
+
+               
+            </div>
+
+            <!-- Teslimatlar -->
+
+            <div class="form-card">
+
+                @await Html.PartialAsync("Partials/_EvrakKontrol")
+
+                
+            </div>
+
+            <!-- Not -->
+
+            <div class="form-card">
+
+                @await Html.PartialAsync("Partials/_Aciklama")
+
+                
+            </div>
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Kaydı Oluştur
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>

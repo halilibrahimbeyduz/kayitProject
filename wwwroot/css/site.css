@@ -1,0 +1,386 @@
+/* ==========================
+   GENEL TASARIM
+========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+}
+
+
+/* ==========================
+   SAYFA
+========================== */
+
+
+.register-page {
+    background: #f4f7fb;
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+
+/* ==========================
+   BAŞLIK
+========================== */
+
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+    .page-header h1 {
+        font-size: 40px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+
+    .page-header p {
+        color: #64748b;
+    }
+
+
+
+/* ==========================
+ FORM KARTLAR
+========================== */
+
+
+.form-card,
+.kayit-container {
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(15,23,42,.08);
+    border: 1px solid #eef2f7;
+}
+
+
+    .form-card:hover,
+    .oda-card:hover,
+    .odaKart:hover {
+        transform: translateY(-4px);
+    }
+
+
+
+    /* ==========================
+ FORM
+========================== */
+
+
+    .form-card h2 {
+        color: #0f172a;
+        font-weight: 700;
+    }
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 22px;
+}
+
+
+.form-group label {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+
+.form-group input,
+.form-group select,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #dbe2ea;
+    background: #fafafa;
+}
+
+
+    .form-group input:focus,
+    .form-group select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px #dbeafe;
+    }
+
+
+
+/* ==========================
+ BUTONLAR
+========================== */
+
+
+button,
+.btn {
+    border-radius: 14px !important;
+    font-weight: 700;
+    transition: .2s;
+}
+
+
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+
+
+.add-btn {
+    background: #2563eb;
+    color: white;
+}
+
+
+.submit-btn {
+    background: linear-gradient(135deg,#0f172a,#1d4ed8);
+    color: white;
+}
+
+
+
+/* ==========================
+ ODA KARTLARI
+========================== */
+
+
+.oda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(330px,1fr));
+    gap: 25px;
+}
+
+
+
+.oda-card,
+.odaKart {
+    background: white;
+    border-radius: 22px !important;
+    padding: 22px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    transition: .25s;
+}
+
+
+
+/* oda üst */
+
+.oda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+
+    .oda-header h4 {
+        font-weight: 800;
+    }
+
+
+
+.kapasite {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 8px 15px;
+    border-radius: 30px;
+}
+
+
+
+
+/* ==========================
+ BEKLEYEN YOLCU
+========================== */
+
+
+.bekleyenYolcu {
+    background: white;
+    border-radius: 16px !important;
+    border: 1px solid #e5e7eb;
+    padding: 5px;
+    cursor: grab;
+}
+
+
+    .bekleyenYolcu:hover {
+        background: #eff6ff;
+        transform: scale(1.02);
+    }
+
+
+
+    .bekleyenYolcu.dragging {
+        opacity: .5;
+        border: 2px dashed #2563eb;
+    }
+
+
+
+
+/* ==========================
+ ODA DURUM
+========================== */
+
+
+.odaKart {
+    min-height: 430px;
+}
+
+
+
+.odaHover {
+    background: #eff6ff !important;
+    border: 2px dashed #2563eb !important;
+}
+
+
+
+.odaKart.dragActive {
+    border: 3px dashed #22c55e;
+}
+
+
+
+/* ==========================
+ TABLO
+========================== */
+
+
+.modern-table {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+
+    .modern-table thead {
+        background: #0f172a;
+        color: white;
+    }
+
+
+    .modern-table th {
+        padding: 16px;
+    }
+
+
+    .modern-table td {
+        padding: 14px;
+    }
+
+
+
+    .modern-table tbody tr:hover {
+        background: #eff6ff;
+    }
+
+
+
+
+/* ==========================
+ ROZETLER
+========================== */
+
+
+.tur-badge,
+.oda-badge {
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+
+
+.tur-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+.oda-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+
+
+/* ==========================
+ TELEFON
+========================== */
+
+
+.telefon {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+
+
+/* ==========================
+ MOBİL
+========================== */
+
+
+@media(max-width:768px) {
+
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+
+    .form-card,
+    .kayit-container,
+    .oda-card {
+        padding: 18px;
+    }
+
+
+    .oda-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ODA GRUP ALANI */
+
+.oda-grup-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+
+.odaKart.grup-oda {
+    border: 3px solid #22c55e !important;
+    box-shadow: 0 10px 30px rgba(34,197,94,.25);
+}
+
+
+.grup-baslik {
+    width: 100%;
+    background: #16a34a;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-weight: 700;
+    margin-top: 15px;
+}

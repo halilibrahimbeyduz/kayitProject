@@ -1,0 +1,27 @@
+﻿@model List<kayitProject.Models.Odalama>
+
+<h2>Rooming List</h2>
+
+@foreach (var oda in Model)
+{
+    <div class="card mb-3">
+
+        <div class="card-header">
+            Oda @oda.OdaNo
+        </div>
+
+        <div class="card-body">
+
+            <ul>
+
+                @foreach (var kisi in oda.Kayitlar)
+                {
+                    <li>@kisi.AdSoyad</li>
+                }
+
+            </ul>
+
+        </div>
+
+    </div>
+}

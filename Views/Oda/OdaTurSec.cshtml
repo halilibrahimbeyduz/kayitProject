@@ -1,0 +1,17 @@
+﻿@model List<Tur>
+
+
+
+<h2>Toplu Odalama listesi</h2>
+
+@foreach (var tur in Model)
+{
+    <a class="btn btn-primary m-2"
+       asp-controller="Oda"
+       asp-action="Index"
+       asp-route-turAdi="@tur.TurAdi">
+
+        @tur.TurAdi
+
+    </a>
+}

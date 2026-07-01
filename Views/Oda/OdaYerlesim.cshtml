@@ -1,0 +1,38 @@
+﻿<h3>Kişiler</h3>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var kisi in Model.Kayitlar)
+        {
+            <tr>
+
+                <td>@kisi.AdSoyad</td>
+
+                <td>
+
+                    <a asp-controller="Oda"
+                       asp-action="KisiYerlestir"
+                       asp-route-kayitId="@kisi.Id"
+                       class="btn btn-primary">
+
+                        Odaya Yerleştir
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

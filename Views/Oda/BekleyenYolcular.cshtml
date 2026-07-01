@@ -1,0 +1,48 @@
+﻿@model List<kayitProject.Models.Kayit>
+
+
+<h2>Bekleyen Yolcular</h2>
+
+
+<table class="table table-bordered">
+
+	<tr>
+		<th>Ad Soyad</th>
+		<th>Tur</th>
+		<th>İşlem</th>
+	</tr>
+
+
+	@foreach (var kisi in Model)
+	{
+
+		<tr>
+
+			<td>
+				@kisi.AdSoyad
+			</td>
+
+
+			<td>
+				@kisi.Tur.TurAdi
+			</td>
+
+
+			<td>
+
+				<a asp-action="KisiYerlestir"
+				   asp-route-id="@kisi.Id"
+				   class="btn btn-success">
+
+					Odaya Yerleştir
+
+				</a>
+
+			</td>
+
+
+		</tr>
+
+	}
+
+</table>

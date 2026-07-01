@@ -1,0 +1,39 @@
+﻿@model Kayit
+
+<h2>Kişiyi Odaya Yerleştir</h2>
+
+<hr />
+
+<h4>@Model.AdSoyad</h4>
+
+<form method="post">
+
+    <input type="hidden"
+           name="kayitId"
+           value="@Model.Id" />
+
+    <label>Oda Seçiniz</label>
+
+    <select name="odaId"
+            class="form-select">
+
+        @foreach (var oda in ViewBag.Odalar)
+        {
+            <option value="@oda.Id">
+
+                @oda.OdaNo
+
+            </option>
+        }
+
+    </select>
+
+    <br />
+
+    <button class="btn btn-success">
+
+        Yerleştir
+
+    </button>
+
+</form>

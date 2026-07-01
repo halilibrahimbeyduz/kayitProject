@@ -1,0 +1,14 @@
+﻿@model List<Tur>
+
+<h2>Tur Seç</h2>
+
+@foreach (var tur in Model)
+{
+    <a class="btn btn-primary m-2"
+       asp-action="OdaYerlesim"
+       asp-route-turId="@tur.Id">
+
+        @tur.TurAdi
+
+    </a>
+}

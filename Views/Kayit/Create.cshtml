@@ -1,0 +1,144 @@
+﻿@model kayitProject.Models.Kayit
+
+<h2>Yeni Yolcu Kaydı</h2>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="AdSoyad" class="form-label">
+            Ad Soyad
+        </label>
+
+        <input asp-for="AdSoyad" class="form-control" />
+    </div>
+
+    @* cinsiyet alanı *@
+    <div class="mb-3">
+
+        <label asp-for="Cinsiyet" class="form-label">
+
+            Cinsiyet
+
+        </label>
+
+        <select asp-for="Cinsiyet" class="form-select">
+
+            <option value="">Seçiniz</option>
+
+            <option>Erkek</option>
+
+            <option>Kadın</option>
+
+            <option>Çocuk</option>
+
+            <option>Bebek</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telefon" class="form-label">
+            Telefon
+        </label>
+
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="KayitIli" class="form-label">
+            KayitIli
+        </label>
+
+        <input asp-for="KayitIli" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GrupHocasi" class="form-label">
+            GrupHocasi
+        </label>
+
+        <input asp-for="GrupHocasi" class="form-control" />
+    </div>
+    <div class="form-group">
+
+        <label asp-for="TurTarihi"></label>
+
+        <input asp-for="TurTarihi"
+               type="date"
+               class="form-control" />
+
+    </div>
+    <div class="mb-3">
+        <label class="form-label">
+            Tur
+        </label>
+
+        <select asp-for="TurId" class="form-select">
+            <option value="">Tur Seçiniz</option>
+
+            @foreach (var tur in ViewBag.Turlar)
+            {
+                <option value="@tur.Id">
+                    @tur.TurAdi
+                </option>
+            }
+        </select>
+    </div>
+    
+
+    <div class="mb-3">
+
+        <label asp-for="TurGun"></label>
+        <select asp-for="TurGun" class="form-select">
+            <option value="">Tur Gün Seç</option>
+            <option value="15">15 Gün</option>
+            <option value="20">20 Gün</option>
+            <option value="30">30 Gün</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fiyat" class="form-label">
+            Fiyat
+        </label>
+
+        <input asp-for="Fiyat" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="OdaTipi"></label>
+
+        <select asp-for="OdaTipi" class="form-select">
+            <option value="">Oda Tipi Seç</option>
+            <option value="2 Kişilik">2 Kişilik</option>
+            <option value="3 Kişilik">3 Kişilik</option>
+            <option value="4 Kişilik">4 Kişilik</option>
+        </select>
+
+        <span asp-validation-for="OdaTipi" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group mt-4">
+
+        <label asp-for="Aciklama"></label>
+
+        <textarea asp-for="Aciklama"
+                  rows="5"
+                  class="form-control">
+    </textarea>
+
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Listeye Dön
+    </a>
+
+</form>

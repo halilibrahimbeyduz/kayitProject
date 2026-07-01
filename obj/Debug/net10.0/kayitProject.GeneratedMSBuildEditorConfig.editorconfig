@@ -1,0 +1,148 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
+build_property.RootNamespace = kayitProject
+build_property.RootNamespace = kayitProject
+build_property.ProjectDir = C:\Users\Halil İbrahim\Desktop\calismalar\2026_busraTurizm_kayit\kayitProject\kayitProject\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Halil İbrahim\Desktop\calismalar\2026_busraTurizm_kayit\kayitProject\kayitProject
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Kayit/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2F5aXRcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Kayit/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2F5aXRcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Kayit/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2F5aXRcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Kayit/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2F5aXRcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Kayit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2F5aXRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/BekleyenYolcular.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXEJla2xleWVuWW9sY3VsYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/KisiYerlestir.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXEtpc2lZZXJsZXN0aXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/OdaDurumlari.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXE9kYUR1cnVtbGFyaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/OdaTurSec.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXE9kYVR1clNlYy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/OdaYerlesim.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXE9kYVllcmxlc2ltLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/RoomingList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXFJvb21pbmdMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/TopluOdaOlustur.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXFRvcGx1T2RhT2x1c3R1ci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/TurSec.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXFR1clNlYy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Oda/YolcuEkle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhXFlvbGN1RWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Partials/_Aciklama.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9BY2lrbGFtYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Partials/_EvrakKontrol.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9FdnJha0tvbnRyb2wuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Partials/_Konaklama.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9Lb25ha2xhbWEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Partials/_Referans.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9SZWZlcmFucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Partials/_TurBilgi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9UdXJCaWxnaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/Partials/_YolcuBilgi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFBhcnRpYWxzXF9Zb2xjdUJpbGdpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Halil İbrahim/Desktop/calismalar/2026_busraTurizm_kayit/kayitProject/kayitProject/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-g75qx8x96l

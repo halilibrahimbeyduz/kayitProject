@@ -1,0 +1,54 @@
+﻿@model kayitProject.Models.Kayit
+
+
+
+<div class="form-card">
+
+    <h2>Tur Bilgileri</h2>
+
+
+    <div class="form-grid">
+        
+
+            <div class="form-group">
+
+                <label asp-for="TurTarihi"></label>
+
+                <input asp-for="TurTarihi"
+                       type="date"
+                       class="form-control" />
+
+            </div>
+
+        <div class="form-group">
+                <label asp-for="TurGun"></label>
+
+                <select asp-for="TurGun"
+                        class="form-select">
+
+                    <option value="15">15 Gün</option>
+
+                    <option value="20">20 Gün</option>
+
+                    <option value="24">24 Gün</option>
+
+                </select>
+
+        </div>
+        @* <div class="form-group">
+            <label asp-for="TurAdi"></label>
+
+            <input asp-for="TurAdi"
+                   class="form-control" />
+        </div> *@
+
+        <div class="form-group">
+                <label asp-for="GrupHocasi"></label>
+
+                <input asp-for="GrupHocasi"
+                       class="form-control" />
+        </div>
+
+    </div>
+
+</div>

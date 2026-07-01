@@ -1,0 +1,1514 @@
+﻿@model List<kayitProject.Models.Tur>
+
+<h2 class="mb-4">Odalama Yönetimi</h2>
+
+<!-- Yapınızı bozmadan eklenen modern çıktı alma butonları -->
+<div class="d-flex gap-2">
+    <button id="btnExcelExport" class="btn btn-outline-success d-flex align-items-center gap-2 shadow-sm fw-bold">
+        📊 Excel'e Aktar
+    </button>
+    <button id="btnPdfExport" class="btn btn-outline-danger d-flex align-items-center gap-2 shadow-sm fw-bold">
+        📄 PDF Olarak Yazdır
+    </button>
+    <div id="pdfRapor" style="display:none">
+
+        <div class="pdfBaslik">
+
+            <h1>ODA DAĞILIM RAPORU</h1>
+
+            <div>
+                Tarih : @DateTime.Now.ToString("dd.MM.yyyy")
+            </div>
+
+        </div>
+
+
+        @foreach (var tur in Model)
+        {
+
+            var erkek = tur.Kayitlar.Count(x => x.Cinsiyet == "Erkek");
+            var kadin = tur.Kayitlar.Count(x => x.Cinsiyet == "Kadın");
+            var cocuk = tur.Kayitlar.Count(x => x.Cinsiyet == "Çocuk");
+            var bebek = tur.Kayitlar.Count(x => x.Cinsiyet == "Bebek");
+
+
+            var ikiKisilik = tur.Odalar.Count(x => x.OdaTipi == "2 Kişilik");
+            var ucKisilik = tur.Odalar.Count(x => x.OdaTipi == "3 Kişilik");
+            var dortKisilik = tur.Odalar.Count(x => x.OdaTipi == "4 Kişilik");
+
+
+
+            <div class="pdfTur">
+
+
+                <h2>
+                    @tur.TurAdi
+                </h2>
+
+
+
+                <div class="pdfOzet">
+
+
+
+                    <div>
+                        <strong>Toplam Oda</strong>
+                        <br />
+                        @tur.Odalar.Count
+                    </div>
+
+
+                    <div>
+                        <strong>2 Kişilik</strong>
+                        <br />
+                        @ikiKisilik
+                    </div>
+
+
+                    <div>
+                        <strong>3 Kişilik</strong>
+                        <br />
+                        @ucKisilik
+                    </div>
+
+
+                    <div>
+                        <strong>4 Kişilik</strong>
+                        <br />
+                        @dortKisilik
+                    </div>
+
+                    <hr />
+                    <div>
+                        <strong>Toplam Kişi</strong>
+                        <br />
+                        @tur.Kayitlar.Count
+                    </div>
+
+                    <div>
+                        <strong>Erkek</strong>
+                        <br />
+                        @erkek
+                    </div>
+
+
+
+                    <div>
+                        <strong>Kadın</strong>
+                        <br />
+                        @kadin
+                    </div>
+
+
+
+                    <div>
+                        <strong>Çocuk</strong>
+                        <br />
+                        @cocuk
+                    </div>
+
+
+
+                    <div>
+                        <strong>Bebek</strong>
+                        <br />
+                        @bebek
+                    </div>
+
+
+
+                </div>
+
+
+
+
+                <table class="pdfTablo">
+
+                    <thead>
+
+                        <tr>
+                            <th>Sıra No</th>
+                            <th>Yolcular</th>
+
+                            <th>Tip</th>
+
+                            <th>Oda No</th>
+                            <th>Referans</th>
+
+                            <th>Yemek</th>
+
+                            <th>Not</th>
+
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+
+                        @foreach (var oda in tur.Odalar)
+                        {
+
+
+                            <tr>
+                                <td>
+                                    @oda.Id 
+                                </td>
+
+                                 <td>
+                                    @if (oda.Kayitlar.Any())
+                                    {
+
+
+                                        foreach (var kisi in oda.Kayitlar)
+                                        {
+
+                                            <div>
+                                                👤 @kisi.AdSoyad - @kisi.KayitIli
+                                            </div>
+
+
+                                        }
+
+
+                                    }
+                                    else
+                                    {
+
+                                        <span>Boş</span>
+
+                                    }
+
+                                    
+
+                                </td>
+
+                                <td>
+
+                                    @oda.OdaTipi
+
+                                </td>
+
+                                
+
+                                <td>
+                                </td>
+
+                                
+
+                                <td>
+
+                                </td>
+
+
+
+                                <td>
+
+
+                                    <div>
+
+                                      
+
+                                    </div>
+
+
+                                </td>
+
+
+
+
+                                <td>
+
+                                    @oda.Aciklama
+
+                                </td>
+
+
+
+                            </tr>
+
+
+
+                        }
+
+
+
+                    </tbody>
+
+                </table>
+
+
+            </div>
+
+
+        }
+    </div>
+</div>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Hata"]
+    </div>
+}
+
+@foreach (var tur in Model)
+{
+    
+    var erkek = tur.Kayitlar.Count(x => x.Cinsiyet == "Erkek");
+    var kadin = tur.Kayitlar.Count(x => x.Cinsiyet == "Kadın");
+    var cocuk = tur.Kayitlar.Count(x => x.Cinsiyet == "Çocuk");
+    var bebek = tur.Kayitlar.Count(x => x.Cinsiyet == "Bebek");
+    var toplamKisi = erkek + kadin + cocuk + bebek;
+
+    var ikiKisilik = tur.Odalar.Count(x => x.OdaTipi == "2 Kişilik");
+    var ucKisilik = tur.Odalar.Count(x => x.OdaTipi == "3 Kişilik");
+    var dortKisilik = tur.Odalar.Count(x => x.OdaTipi == "4 Kişilik");
+
+    var toplamYatakSayisi = tur.Odalar.Sum(x => x.Kapasite);
+    var doluYatakSayisi = tur.Kayitlar.Count(x => x.OdaId != null);
+    var bosYatakSayisi = toplamYatakSayisi - doluYatakSayisi;
+    var toplamOda = ikiKisilik + ucKisilik + dortKisilik;
+
+
+    <div class="container-fluid mb-5">
+
+        <h3 class="text-primary border-bottom pb-2 mb-4">
+
+            @tur.TurAdi
+
+        </h3>
+
+        @* toplam kişi sayısı *@
+        <div class="row mb-4">
+
+            <div class="col-md-3">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h3 class="text-primary">@erkek</h3>
+
+                        <strong>👨 Erkek</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h3 class="text-danger">@kadin</h3>
+
+                        <strong>👩 Kadın</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h3 class="text-warning">@cocuk</h3>
+
+                        <strong>🧒 Çocuk</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h3 class="text-success">@bebek</h3>
+
+                        <strong>👶 Bebek</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="column-gap-lg-2">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h3 class="text-success">@toplamKisi</h3>
+
+                        <strong>Toplam Kişi Sayısı</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="row">
+
+            @* toplam oda sayısı *@
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+
+                    <div class="card text-center shadow-sm border-primary">
+
+                        <div class="card-body">
+
+                            <h3 class="text-primary">@ikiKisilik</h3>
+
+                            <strong>🛏️ 2 Kişilik Oda</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card text-center shadow-sm border-success">
+
+                        <div class="card-body">
+
+                            <h3 class="text-success">@ucKisilik</h3>
+
+                            <strong>🛏️ 3 Kişilik Oda</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card text-center shadow-sm border-danger">
+
+                        <div class="card-body">
+
+                            <h3 class="text-danger">@dortKisilik</h3>
+
+                            <strong>🛏️ 4 Kişilik Oda</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="column-gap-lg-2">
+
+                    <div class="card text-center shadow-sm border-danger">
+
+                        <div class="card-body">
+
+                            <h3 class="text-danger">@toplamOda</h3>
+
+                            <strong>🛏️ Toplam Yatak Sayısı</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SOL TARAF -->
+
+            <div class="col-lg-3">
+
+                <div class="card shadow">
+
+                    <div class="card-header bg-dark text-white">
+
+                        Bekleyen Yolcular
+
+                    </div>
+
+                    <div class="card-body"
+                         id="bekleyen_@tur.Id">
+
+                        @{
+                            var bekleyenler = tur.Kayitlar
+                                .Where(x => x.OdaId == null)
+                                .OrderBy(x => x.AdSoyad)
+                                .ToList();
+                        }
+
+                        @if (bekleyenler.Any())
+                        {
+                            @foreach (var kisi in bekleyenler)
+                            {
+                                <div id="kayit_@kisi.Id"
+                                     class="bekleyenYolcu card shadow-sm mb-2"
+                                     draggable="true"
+                                     data-kayit="@kisi.Id">
+
+                                    <div class="card-body">
+
+                                        <h6 class="mb-1">
+
+                                            👤 @kisi.AdSoyad - @kisi.KayitIli
+
+                                        </h6>
+
+                                        <small class="text-muted">
+
+                                            ☎ @kisi.Telefon
+
+                                        </small>
+
+                                        <hr />
+
+                                        <span class="badge bg-warning text-dark">
+
+                                            Bekliyor
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="alert alert-success">
+
+                                Bekleyen yolcu yok.
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SAĞ TARAF -->
+
+            <div class="col-lg-9">
+
+                <div class="row">
+
+                    @foreach (var oda in tur.Odalar)
+                    {
+                        <div class="col-lg-4 col-md-6 mb-4">
+
+                            @* Bu kart 5 numaralı oda.anlayabilecek *@
+
+                            <div class="card shadow-sm border-0 h-100 odaKart"
+                                 id="oda_@oda.Id"
+                                 data-oda="@oda.Id">
+
+                                <div class="card-header bg-primary text-white py-2">
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <h5 class="mb-0 fw-bold">
+                                           @*  <!-- Yapınızı bozmadan manuel yan yana oda eşleştirme kutusu eklendi --> *@
+                                            <input type="checkbox" class="form-check-input me-2 chk-yan-yana" data-oda-id="@oda.Id" style="cursor: pointer; transform: scale(1.1);" />
+                                            🏨 ODA @oda.OdaNo
+                                        </h5>
+
+                                        <div class="text-end">
+                                           @*  <!-- Hangi odanın hangi odayla bağlı olduğunu numaralandıran akıllı rozet alanı --> *@
+                                            <span id="yanYanaRozet_@oda.Id" class="badge bg-white text-dark me-1 d-none" style="font-size: 11px; font-weight: bold; border: 1px solid #ccc;"></span>
+                                            <span class="badge bg-light text-dark">@oda.OdaTipi</span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="card-body">
+
+                                    @{
+                                        var doluluk = oda.Kayitlar.Count;
+                                        var kapasite = oda.Kapasite;
+                                        var bosYatak = kapasite - doluluk;
+                                    }
+
+                                    <p>
+                                        <strong>Doluluk :</strong>
+
+                                        <span id="doluluk_@oda.Id">
+                                            @doluluk / @kapasite
+                                        </span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Boş Yatak :</strong>
+
+                                        <span id="bos_@oda.Id">
+                                            @bosYatak
+                                        </span>
+                                    </p>
+                                    
+                                    <hr />
+
+                                    @if (oda.Kayitlar.Any())
+                                    {
+                                        <ul class="list-group" id="liste_@oda.Id">
+
+                                            @foreach (var kisi in oda.Kayitlar)
+                                            {
+                                                <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                                                    <span>
+                                                        👤 @kisi.AdSoyad - @kisi.KayitIli
+                                                    </span>
+
+                                                    <button class="btn btn-sm btn-outline-danger yolcuKaldir"
+                                                            data-kayit="@kisi.Id"
+                                                            data-oda="@oda.Id">
+
+                                                        Kaldır
+
+                                                    </button>
+
+                                                </li>
+                                             
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-warning"
+                                             id="bosOda_@oda.Id">
+
+                                            Bu oda boş.
+
+                                        </div>
+                                    }
+
+                                </div>
+
+                                <hr />
+
+                                <div class="mb-2">
+
+                                    <strong>Oda Notu</strong>
+
+                                    <textarea class="form-control odaNot"
+                                              rows="2"
+                                              data-oda="@oda.Id">@oda.Aciklama</textarea>
+
+                                </div>
+
+                                <button class="btn btn-outline-primary btn-sm w-100 kaydetNot"
+                                        data-oda="@oda.Id">
+
+                                    Notu Kaydet
+
+                                </button>
+
+                                <div class="card-footer bg-white">
+
+                                    
+
+                                    @if (bosYatak > 0)
+                                    {
+                                        if (bekleyenler.Any())
+                                        {
+                                            <select class="form-select mb-2 secilenYolcu">
+
+                                                @foreach (var kisi in bekleyenler)
+                                                {
+                                                    <option value="@kisi.Id">
+                                                        @kisi.AdSoyad
+                                                    </option>
+                                                }
+
+                                            </select>
+
+                                            <button class="btn btn-success w-100 ajaxYerlesim"
+                                                    data-oda="@oda.Id">
+
+                                                Yolcu Yerleştir
+
+                                            </button>
+                                        }
+
+                                        <div id="durum_@oda.Id"
+                                             class="badge bg-success w-100 py-2 mt-2">
+
+                                            MÜSAİT
+
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div id="durum_@oda.Id"
+                                             class="badge bg-danger w-100 py-2 mt-2">
+
+                                            ODA DOLU
+
+                                        </div>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+@* pdf için *@
+
+<style>
+
+
+.pdfBaslik{
+
+text-align:center;
+border-bottom:3px solid #222;
+margin-bottom:20px;
+padding-bottom:15px;
+
+}
+
+
+.pdfOzet{
+
+display:flex;
+gap:15px;
+margin-bottom:20px;
+
+}
+
+
+.pdfOzet div{
+
+flex:1;
+border:1px solid #ccc;
+padding:15px;
+text-align:center;
+border-radius:10px;
+font-size:14px;
+
+}
+
+
+
+.pdfTablo{
+
+width:100%;
+border-collapse:collapse;
+font-size:12px;
+
+}
+
+
+
+.pdfTablo th{
+
+background:#222;
+color:white;
+padding:10px;
+
+}
+
+
+.pdfTablo td{
+
+border:1px solid #aaa;
+padding:8px;
+vertical-align:top;
+
+}
+
+
+.pdfTur{
+
+page-break-after:always;
+
+}
+
+
+
+@@media print{
+
+
+body *{
+
+visibility:hidden;
+
+}
+
+
+
+#pdfRapor,
+#pdfRapor *{
+
+visibility:visible;
+
+}
+
+
+
+#pdfRapor{
+
+display:block!important;
+position:absolute;
+left:0;
+top:0;
+width:100%;
+
+}
+
+
+
+button,
+textarea,
+input{
+
+display:none!important;
+
+}
+
+
+@@page{
+
+size:A4 landscape;
+margin:10mm;
+
+}
+
+
+}
+
+
+</style>
+@section Scripts {
+    <script>
+                
+        let secilenKart = null;
+
+        // Kart tutuldu
+        $(document).on("dragstart", ".bekleyenYolcu", function () {
+            secilenKart = this;
+            $(this).addClass("dragging");
+        });
+
+        // Kart bırakıldı
+        $(document).on("dragend", ".bekleyenYolcu", function () {
+            $(this).removeClass("dragging");
+        });
+
+        // Oda üzerine gelince
+        $(document).on("dragover", ".odaKart", function (e) {
+            e.preventDefault();
+            $(this).addClass("odaHover");
+        });
+
+        // Odadan çıkınca
+        $(document).on("dragleave", ".odaKart", function () {
+            $(this).removeClass("odaHover");
+        });
+
+        // Odaya bırakınca (BOZULMADAN DÜZELTİLEN YER)
+        $(document).on("drop", ".odaKart", function (e) {
+            e.preventDefault();
+            $(this).removeClass("odaHover");
+
+            var odaId = $(this).data("oda");
+            var kayitId = $(secilenKart).data("kayit");
+
+            if (!kayitId || !odaId) return;
+
+            $.ajax({
+                // Controller'daki metodunuzun gerçek ve çalışan tam rotasına bağlandı
+                url: "/Oda/AjaxYerlestir",
+                type: "POST",
+                data: {
+                    odaId: odaId,
+                    kayitId: kayitId
+                },
+                success: function (cevap) {
+                    // Orijinal Controller yanıt yapınızla (%100) uyumlu hale getirildi
+                    if (cevap.basarili) {
+                        // Soldaki bekleyen yolcuyu kaldır
+                        $("#kayit_" + cevap.kayitId).remove();
+
+                        // Oda boş yazısını kaldır
+                        $("#bosOda_" + cevap.odaId).remove();
+
+                        // Yolcuyu oda listesine dinamik olarak ekle
+                        if ($("#liste_" + cevap.odaId).length == 0) {
+                            $("#doluluk_" + cevap.odaId).closest(".card-body").append("<ul class='list-group' id='liste_" + cevap.odaId + "'></ul>");
+                        }
+
+                        $("#liste_" + cevap.odaId).append(
+                            "<li class='list-group-item d-flex justify-content-between align-items-center'>" +
+                            cevap.adSoyad +
+                            "<button class='btn btn-sm btn-outline-danger'>Kaldır</button>" +
+                            "</li>"
+                        );
+
+                        // Doluluk ve Boş Yatak sayaçlarını anlık güncelle
+                        $("#doluluk_" + cevap.odaId).text(cevap.doluluk + " / " + cevap.kapasite);
+                        $("#bos_" + cevap.odaId).text(cevap.bosYatak);
+
+                    } else {
+                        alert(cevap.mesaj || "Oda yerleşimi sırasında bir uyarı oluştu.");
+                    }
+                },
+                error: function () {
+                    alert("Sunucu bağlantı hatası oluştu. Tarayıcı önbelleğini temizleyip (Ctrl+F5) tekrar deneyin.");
+                }
+            });
+        });
+
+                // Sayfa yüklendiğinde daha önce seçilen odaları hafızadan okur ve işaretler
+        $(".chk-yan-yana").each(function() {
+            let oId = $(this).data("oda-id");
+            if(localStorage.getItem("oda_yanyana_" + oId) === "true") {
+                $(this).prop("checked", true);
+                $("#oda_" + oId).attr("style", "border: 2px solid #0d6efd !important; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2) !important;");
+                $("#yanYanaRozet_" + oId).removeClass("d-none");
+            }
+        });
+
+        // Kullanıcı kutucuğu değiştirdiğinde anlık tetiklenir
+                // Kullanıcı kutucuğu değiştirdiğinde anlık tetiklenir
+        $(document).on("change", ".chk-yan-yana", function () {
+
+            let checkbox = $(this);
+            let oId = checkbox.data("oda-id");
+            let kart = $("#oda_" + oId).closest(".col-lg-4");
+            let rozet = $("#yanYanaRozet_" + oId);
+
+
+            if (checkbox.is(":checked")) {
+
+
+                // görünüm
+                kart.css({
+                    "border": "3px solid #0d6efd",
+                    "box-shadow": "0 4px 15px rgba(13,110,253,.25)"
+                });
+
+
+                rozet.removeClass("d-none");
+
+
+                // grup numarası al
+                let grupNo = prompt(
+                    "Bu odayı hangi gruba ekleyelim?"
+                );
+
+
+                if (grupNo) {
+
+
+                    localStorage.setItem(
+                        "oda_grup_" + oId,
+                        grupNo
+                    );
+
+
+                    rozet.text(
+                        "Grup " + grupNo
+                    );
+
+
+                    // aynı tur içindeki odaları yan yana getir
+                    grupSirala(grupNo);
+
+
+                }
+
+
+            }
+            else {
+
+
+                kart.removeAttr("style");
+
+                rozet.addClass("d-none");
+
+                localStorage.removeItem(
+                    "oda_grup_" + oId
+                );
+
+            }
+
+        });
+
+
+
+
+
+        // Grupları yan yana dizen fonksiyon
+
+        function grupSirala(grupNo){
+
+
+            let grupKartlari = [];
+
+
+            $(".chk-yan-yana").each(function(){
+
+
+                let id = $(this).data("oda-id");
+
+
+                let kayitli =
+                localStorage.getItem(
+                    "oda_grup_" + id
+                );
+
+
+
+                if(kayitli == grupNo){
+
+
+                    grupKartlari.push(
+                        $("#oda_" + id)
+                        .closest(".col-lg-4")
+                    );
+
+
+                }
+
+
+            });
+
+
+
+            if(grupKartlari.length > 1){
+
+
+                let container =
+                grupKartlari[0]
+                .closest(".row");
+
+
+
+                // aynı grup olanları arka arkaya koy
+
+                grupKartlari.forEach(function(kart){
+
+
+                    container.append(kart);
+
+
+                });
+
+
+            }
+
+
+        }
+
+
+
+
+
+
+        // Sayfa açıldığında kayıtlı grupları tekrar düzenle
+
+        $(document).ready(function(){
+
+
+            let gruplar={};
+
+
+            $(".chk-yan-yana").each(function(){
+
+
+                let id=$(this).data("oda-id");
+
+
+                let grup =
+                localStorage.getItem(
+                    "oda_grup_"+id
+                );
+
+
+                if(grup){
+
+
+                    $(this).prop("checked",true);
+
+
+                    $("#yanYanaRozet_"+id)
+                    .removeClass("d-none")
+                    .text("Grup "+grup);
+
+
+
+                    if(!gruplar[grup])
+                        gruplar[grup]=true;
+
+
+                }
+
+
+            });
+
+
+
+            $.each(gruplar,function(grupNo){
+
+
+                grupSirala(grupNo);
+
+
+            });
+
+
+
+        });
+
+        // Yeşil buton ile manuel "Yolcu Yerleştir" tıklandığında (BOZULMADAN DÜZELTİLEN YER)
+                 // ==========================================
+                // 2. MANUEL BUTON İLE YOLCU YERLEŞTİR (ÇOKLU TUR UYUMLU)
+                // ==========================================
+                $(document).on("click", ".ajaxYerlesim", function (e) {
+                    e.preventDefault();
+                    var buton = $(this);
+                    var odaId = buton.data("oda");
+
+                    // Sadece tıklanan turun kartındaki (container içindeki) seçili yolcuyu bulur
+                    var kayitId = buton.closest(".card-footer").find(".secilenYolcu").val();
+
+                    if (!kayitId) {
+                        alert("Lütfen bir yolcu seçiniz.");
+                        return;
+                    }
+
+                    $.ajax({
+                        url: "/Oda/AjaxYerlestir",
+                        type: "POST",
+                        data: { odaId: odaId, kayitId: kayitId },
+                        success: function (cevap) {
+                            if (cevap.basarili) {
+                                window.location.reload();
+                            } else {
+                                alert(cevap.mesaj);
+                            }
+                        },
+                        error: function () {
+                            alert("Sunucu bağlantı hatası.");
+                        }
+                    });
+                });
+         // Yolcu Kaldır Butonuna Tıklandığında Çalışacak Yapı (Yapınızı bozmadan eklenmiştir)
+                // Yolcu Kaldır Butonu
+        $(document).on("click", ".yolcuKaldir", function (e) {
+
+            e.preventDefault();
+
+
+            if(!confirm("Bu yolcuyu odadan çıkarmak istediğinize emin misiniz?"))
+            {
+                return;
+            }
+
+
+
+            var buton = $(this);
+
+            var kayitId = buton.data("kayit");
+
+            var odaId = buton.data("oda");
+
+
+
+            $.ajax({
+
+                url: "/Oda/YolcuKaldir",
+
+                type:"POST",
+
+                data:{
+                    kayitId:kayitId,
+                    odaId:odaId
+                },
+
+
+                success:function(cevap){
+
+
+                    if(cevap.basarili){
+
+
+                        // yolcuyu kaldır
+                        buton.closest("li").remove();
+
+
+
+                        // oda boş kontrolü
+
+                        var liste =
+                        $("#liste_" + cevap.odaId);
+
+
+
+                        if(liste.find("li").length == 0)
+                        {
+
+
+                            liste.remove();
+
+
+
+                            if($("#bosOda_" + cevap.odaId).length == 0)
+                            {
+
+                                $("#doluluk_" + cevap.odaId)
+                                .closest(".card-body")
+                                .append(
+
+                                '<div class="alert alert-warning" id="bosOda_'+
+                                cevap.odaId+
+                                '">Bu oda boş.</div>'
+
+                                );
+
+                            }
+
+                        }
+
+
+
+                        // doluluk güncelle
+
+                        $("#doluluk_" + cevap.odaId)
+                        .text(
+                            cevap.doluluk +
+                            " / " +
+                            cevap.kapasite
+                        );
+
+
+
+                        $("#bos_" + cevap.odaId)
+                        .text(
+                            cevap.bosYatak
+                        );
+
+
+
+
+                        // Bekleyen yolcu yok mesajını kaldır
+
+                        $(".alert-success")
+                        .filter(function(){
+
+                            return $(this).text()
+                            .includes("Bekleyen yolcu yok.");
+
+                        })
+                        .remove();
+
+
+
+
+
+                        // TÜM TURLARDA BEKLEYEN LİSTEYE EKLE
+
+                        var bekleyenContainer =
+                        $(".bekleyenYolcu")
+                        .first()
+                        .closest(".card-body");
+
+
+
+                        if(bekleyenContainer.length == 0)
+                        {
+
+                            bekleyenContainer =
+                            $(".card-body").first();
+
+                        }
+
+
+
+                        var yeniBekleyenHtml =
+
+                        '<div id="kayit_'+cevap.kayitId+
+                        '" class="bekleyenYolcu card shadow-sm mb-2" draggable="true" data-kayit="'+
+                        cevap.kayitId+'">'+
+
+                            '<div class="card-body">'+
+
+                                '<h6 class="mb-1">👤 '+
+                                cevap.adSoyad+
+                                '</h6>'+
+
+                                '<small class="text-muted">☎ '+
+                                (cevap.telefon ? cevap.telefon : '-')+
+                                '</small>'+
+
+                                '<hr />'+
+
+                                '<span class="badge bg-warning text-dark">Bekliyor</span>'+
+
+                            '</div>'+
+
+                        '</div>';
+
+
+
+                        bekleyenContainer
+                        .append(yeniBekleyenHtml);
+
+
+
+                        // ekran yenile
+
+                        setTimeout(function(){
+
+                            location.reload();
+
+                        },300);
+
+
+
+                    }
+                    else
+                    {
+
+                        alert(cevap.mesaj);
+
+                    }
+
+
+
+                },
+
+
+                error:function(){
+
+                    alert("Sunucu bağlantı hatası oluştu.");
+
+                }
+
+
+            });
+
+
+        });
+                  $(document).ready(function () {
+            // Sayfa açıldığında hafızadaki eşleşme gruplarını odalara giydirir
+            renderOdaGruplari();
+
+            // Kullanıcı herhangi bir odanın kutucuğunu işaretlediğinde veya kaldırdığında
+            $(document).on("change", ".chk-yan-yana", function () {
+                let mevcutGruplar = JSON.parse(localStorage.getItem("manuel_oda_gruplari") || "{}");
+                let oId = $(this).data("oda-id");
+
+                if ($(this).is(":checked")) {
+                    // İşaretlenen odaları eşleştirmek için bir prompt (giriş kutusu) açarak kullanıcıya grup numarası soruyoruz
+                    let grupNo = prompt("Bu odanın hangi yan yana grubu ile eşleşmesini istiyorsunuz?\n(Örn: 1, 2, 3 yazın)", "1");
+
+                    if (grupNo !== null && grupNo.trim() !== "") {
+                        mevcutGruplar[oId] = "Grup " + grupNo.trim();
+                    } else {
+                        $(this).prop("checked", false); // İptal edildiyse seçimi geri al
+                        return;
+                    }
+                } else {
+                    // Kutucuk kaldırıldıysa eşleşme bağını sil
+                    delete mevcutGruplar[oId];
+                }
+
+                localStorage.setItem("manuel_oda_gruplari", JSON.stringify(mevcutGruplar));
+                renderOdaGruplari();
+            });
+
+            // Grupları ekranda şık renk kodları ve bağ etiketleriyle listeleyen ana motor
+            function renderOdaGruplari() {
+                // Önce tüm eski stilleri ve rozetleri sıfırla
+                $(".odaKart").removeAttr("style");
+                $("[id^='yanYanaRozet_']").addClass("d-none").text("");
+                $(".chk-yan-yana").prop("checked", false);
+
+                let veriler = JSON.parse(localStorage.getItem("manuel_oda_gruplari") || "{}");
+
+                // Hangi odanın kiminle eşleştiğini renk sınırlarından da anlamak için dinamik renk paleti
+                let renkHaritasi = {
+                    "Grup 1": { border: "#0d6efd", text: "#0d6efd" }, // Mavi
+                    "Grup 2": { border: "#198754", text: "#198754" }, // Yeşil
+                    "Grup 3": { border: "#ffc107", text: "#b38600" }, // Sarı
+                    "Grup 4": { border: "#dc3545", text: "#dc3545" }  // Kırmızı
+                };
+
+                Object.keys(veriler).forEach(function (odaId) {
+                    let grupAdi = veriler[odaId];
+                    let renk = renkHaritasi[grupAdi] || { border: "#6f42c1", text: "#6f42c1" }; // Diğer gruplar için Mor
+
+                    // Kutucuğu işaretli tut
+                    $(".chk-yan-yana[data-oda-id='" + odaId + "']").prop("checked", true);
+
+                    // Kart kenarlığını eşleştiği grubun renk koduna boya
+                    $("#oda_" + odaId).attr("style", "border: 2.5px solid " + renk.border + " !important; box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;");
+
+                    // Sağ üst köşedeki rozete hangi grup numarası ile yan yana bağlandığını yazdır
+                    $("#yanYanaRozet_" + odaId)
+                        .removeClass("d-none")
+                        .html("🔗 " + grupAdi)
+                        .attr("style", "color: " + renk.text + " !important; font-weight: bold; background-color: #ffffff;");
+                });
+            }
+        });
+        $(".kaydetNot").click(function () {
+
+    var odaId = $(this).data("oda");
+
+    var aciklama = $(this)
+        .prev()
+        .find("textarea")
+        .val();
+
+    $.ajax({
+
+        url: "/Oda/OdaNotKaydet",
+
+        type: "POST",
+
+        data: {
+
+            odaId: odaId,
+
+            aciklama: aciklama
+
+        },
+
+        success: function (r) {
+
+            alert(r.mesaj);
+
+        }
+
+    });
+
+            $(document).ready(function(){
+
+
+            var gruplar = {};
+
+
+            $(".chk-yan-yana").each(function(){
+
+
+                var odaId = $(this).data("oda-id");
+
+
+                var kayitliGrup =
+                    localStorage.getItem("odaGrup_"+odaId);
+
+
+
+                if(kayitliGrup)
+                {
+
+
+                    if(!gruplar[kayitliGrup])
+                    {
+                        gruplar[kayitliGrup]=[];
+                    }
+
+
+                    gruplar[kayitliGrup].push(odaId);
+
+
+                }
+
+
+            });
+
+
+
+            $.each(gruplar,function(grup,odalar){
+
+
+                var baslik =
+                `
+                <div class="grup-baslik">
+                🔗 Grup ${grup}
+                </div>
+                `;
+
+
+
+                $(".row").first().append(baslik);
+
+
+
+                $.each(odalar,function(i,id){
+
+
+                    var kart =
+                    $("#oda_"+id).closest(".col-lg-4");
+
+
+                    kart.addClass("grup-oda");
+
+
+                    $(".row").first().append(kart);
+
+
+                });
+
+
+            });
+
+
+
+        });
+
+        
+
+});
+// PDF ÇIKTI ALMA
+$(document).on("click","#btnPdfExport",function(){
+
+$("#pdfRapor").show();
+
+
+window.print();
+
+
+$("#pdfRapor").hide();
+
+
+});
+        
+    </script>
+}

@@ -1,0 +1,216 @@
+﻿@model kayitProject.Models.Kayit
+
+@{
+    ViewData["Title"] = "Kayıt Güncelle";
+}
+
+<!-- 2026 Modern CSS Bileşenleri -->
+<style>
+    .edit-wrapper {
+        max-width: 700px;
+        margin: 2rem auto;
+        padding: 2.5rem;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2f5;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .edit-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid #f8fafc;
+        padding-bottom: 1rem;
+    }
+
+    .edit-title {
+        color: #1e293b;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .edit-icon {
+        font-size: 1.8rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+    .form-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #64748b;
+    }
+
+    .modern-input, .modern-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        color: #334155;
+        transition: all 0.2s ease-in-out;
+        box-sizing: border-box;
+    }
+
+        .modern-input:focus, .modern-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 2rem;
+    }
+
+    .btn-modern {
+        flex: 1;
+        padding: 0.85rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        }
+
+    .btn-cancel {
+        background-color: #f1f5f9;
+        color: #64748b;
+    }
+
+        .btn-cancel:hover {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+    
+    }
+</style>
+
+<div class="edit-wrapper">
+    <div class="edit-header">
+        <span class="edit-icon">📝</span>
+        <h2 class="edit-title">Kayıt Güncelle</h2>
+    </div>
+
+    <form asp-action="Edit" method="post">
+        <!-- Gizli ID Alanı -->
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-row">
+            <!-- Ad Soyad -->
+            <div class="form-group full-width">
+                <label class="form-label" asp-for="AdSoyad">Ad Soyad</label>
+                <input asp-for="AdSoyad" class="modern-input" placeholder="Ad ve Soyad giriniz" autocomplete="off" />
+            </div>
+
+            <!-- Telefon -->
+            <div class="form-group">
+                <label class="form-label" asp-for="Telefon">Telefon Numarası</label>
+                <input asp-for="Telefon" class="modern-input" placeholder="05xx xxx xx xx" autocomplete="off" />
+            </div>
+
+            <!-- Kayıt İli -->
+            <div class="form-group">
+                <label class="form-label" asp-for="KayitIli">Kayıt İli</label>
+                <input asp-for="KayitIli" class="modern-input" placeholder="Örn: Kayseri" autocomplete="off" />
+            </div>
+
+            <!-- Tur Seçimi (İlişkili Tablo Dropdown) -->
+            <div class="form-group">
+                <label class="form-label" asp-for="TurId">Tur</label>
+                <select asp-for="TurId" class="modern-select" asp-items="@(new SelectList(ViewBag.Turler, "Id", "TurAdi"))">
+                    <option value="">-- Tur Seçiniz --</option>
+                </select>
+            </div>
+
+            <!-- Tur Gün -->
+            <div class="form-group">
+                <label class="form-label" asp-for="TurGun">Tur Gün</label>
+                <input asp-for="TurGun" class="modern-input" placeholder="Örn: 7 Gün" autocomplete="off" />
+            </div>
+
+            <!-- Tur Tarihi -->
+            <div class="form-group">
+                <label class="form-label" asp-for="TurTarihi">Tur Tarihi</label>
+                <input asp-for="TurTarihi" type="date" class="modern-input" />
+            </div>
+
+            <!-- Fiyat -->
+            <div class="form-group">
+                <label class="form-label" asp-for="Fiyat">Tur Ücreti ($)</label>
+                <input asp-for="Fiyat" type="number" step="0.01" class="modern-input" placeholder="Fiyat giriniz" />
+            </div>
+
+            <!-- Grup Hocası -->
+            <div class="form-group full-width">
+                <label class="form-label" asp-for="GrupHocasi">Grup Hocası</label>
+                <input asp-for="GrupHocasi" class="modern-input" placeholder="Hoca adı giriniz" autocomplete="off" />
+            </div>
+
+            <!-- Oda Seçimi (İlişkili Tablo Dropdown) -->
+            <!-- Oda Tipi ve Oda Seçimi Grubu (Görünüm Tasarımı Düzenlendi) -->
+            <div class="form-group">
+                <label class="form-label" asp-for="OdaTipi">Oda Tipi</label>
+                <select asp-for="OdaTipi" class="modern-select">
+                    <option value="">Oda Tipi Seç</option>
+                    <option value="2 Kişilik">2 Kişilik</option>
+                    <option value="3 Kişilik">3 Kişilik</option>
+                    <option value="4 Kişilik">4 Kişilik</option>
+                </select>
+                <span asp-validation-for="OdaTipi" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="OdaId">Oda No</label>
+                <!-- Model.OdaId eklenerek kişinin varsayılan kayıtlı odasının seçili gelmesi sağlandı -->
+                <select asp-for="OdaId" class="modern-select" asp-items="@(new SelectList(ViewBag.Odalar, "Id", "OdaNo", Model.OdaId))">
+                    <option value="">-- Oda No Seçiniz --</option>
+                </select>
+                <span asp-validation-for="OdaId" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+        </div>
+
+        <!-- Buton Alanları -->
+        <div class="button-group">
+            <a asp-action="Index" class="btn-modern btn-cancel">İptal Et</a>
+            <button type="submit" class="btn-modern btn-submit">Değişiklikleri Kaydet</button>
+        </div>
+    </form>
+</div>

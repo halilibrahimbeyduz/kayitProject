@@ -1,0 +1,39 @@
+﻿@model kayitProject.Models.Kayit
+
+<h2>Konaklama ve Ödeme</h2>
+
+
+
+<div class="form-grid">
+
+    <div class="form-group">
+        <label asp-for="OdaTipi"></label>
+
+        <select asp-for="OdaTipi"
+                class="form-select">
+
+            <option>2 Kişilik</option>
+            <option>3 Kişilik</option>
+            <option>4 Kişilik</option>
+
+        </select>
+
+
+    </div>
+
+    <div class="form-group">
+        <label asp-for="KisiSayisi"></label>
+
+        <input asp-for="KisiSayisi"
+               class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Fiyat"></label>
+
+        <input asp-for="Fiyat"
+               class="form-control" />
+    </div>
+
+</div>
+

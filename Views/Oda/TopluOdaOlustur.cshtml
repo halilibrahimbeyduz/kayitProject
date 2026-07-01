@@ -1,0 +1,54 @@
+﻿<form asp-action="TopluOdaOlustur" method="post">
+
+    <div class="mb-3">
+        <label>Tur</label>
+        <select name="turId" class="form-select">
+            <option value="">Tur Seç</option>
+
+            @foreach (var item in ViewBag.Turlar)
+            {
+                <option value="@item.Id">
+                    @item.TurAdi
+                </option>
+            }
+
+        </select>
+    </div>
+
+
+    <div class="mb-3">
+        <label>Oda Sayısı</label>
+        <input type="number" name="odaSayisi" class="form-control" />
+    </div>
+
+
+   @*  <div class="mb-3">
+        <label>Kapasite</label>
+        <input type="number" name="kapasite" class="form-control" />
+    </div> *@
+
+
+    <div class="mb-3">
+
+        <label>Oda Tipi</label>
+
+        <select name="odaTipi" class="form-select">
+
+            <option value="">Oda Tipi Seç</option>
+
+            <option value="2 Kişilik">2 Kişilik</option>
+
+            <option value="3 Kişilik">3 Kişilik</option>
+
+            <option value="4 Kişilik">4 Kişilik</option>
+
+        </select>
+
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">
+        Oluştur
+    </button>
+
+</form>
